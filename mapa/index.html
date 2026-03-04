@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psicologia – 1º ao 9º Períodos</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     TELA DE ENTRADA
+══════════════════════════════════════ -->
+<div id="telaEntrada">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="orb orb4"></div>
+
+  <div class="entrada-badge"><i class="fas fa-brain"></i>&nbsp; Curso de Psicologia</div>
+  <h1 class="entrada-titulo"><span class="grad">Psicologia</span></h1>
+  <p class="entrada-sub">Curso Completo — 1º ao 9º Período</p>
+  <p class="entrada-desc">Material de estudo organizado por períodos com conteúdo teórico, exemplos práticos e quizzes interativos para facilitar seu aprendizado.</p>
+
+  <button class="btn-entrar" onclick="entrarSite()">
+    <i class="fas fa-rocket"></i> Entrar no Curso
+  </button>
+
+  <div class="periodos-grid">
+    <div class="periodo-card">
+      <span class="p-icon">🔬</span>
+      <h3>1º Período</h3>
+      <p>História, Epistemologia,<br>Processos, Pesquisa, Ética</p>
+    </div>
+    <div class="periodo-card">
+      <span class="p-icon">🧬</span>
+      <h3>2º Período</h3>
+      <p>Neuroanatomia,<br>Desenvolvimento, Personalidade</p>
+    </div>
+    <div class="periodo-card">
+      <span class="p-icon">💡</span>
+      <h3>3º Período</h3>
+      <p>Teorias, Métodos,<br>Psicopatologia, Terapias</p>
+    </div>
+    <div class="periodo-card">
+      <span class="p-icon">🌐</span>
+      <h3>4º Período</h3>
+      <p>Psicologia Social,<br>Identidade, Linguagem</p>
+    </div>
+    <div class="periodo-card">
+      <span class="p-icon">🌱</span>
+      <h3>5º Período</h3>
+      <p>Desenvolvimento Humano,<br>Educação, Clínica, Trabalho</p>
+    </div>
+    <div class="periodo-card">
+      <span class="p-icon">🏥</span>
+      <h3>6º Período</h3>
+      <p>Clínica II, Hospitalar,<br>Infância, Organizacional II</p>
+    </div>
+    <div class="periodo-card">
+      <span class="p-icon">🎯</span>
+      <h3>7º Período</h3>
+      <p>Psicoterapia, Psicopatologia II,<br>Comunitária, Estágio III</p>
+    </div>
+    <div class="periodo-card">
+      <span class="p-icon">⚖️</span>
+      <h3>8º Período</h3>
+      <p>Clínica III, Saúde Mental,<br>Jurídica, Crise, Estágio IV</p>
+    </div>
+    <div class="periodo-card">
+      <span class="p-icon">🔮</span>
+      <h3>9º Período</h3>
+      <p>Clínica IV, Psicoterapia Avançada,<br>Ética, Pesquisa, Estágio V</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     CONTEÚDO PRINCIPAL
+══════════════════════════════════════ -->
+<div class="main-container" id="mainContent" style="display:none;">
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">🧠</div>
+      <div class="brand-text">
+        <h1>Psicologia</h1>
+        <span>1º ao 9º Período</span>
+      </div>
+    </div>
+
+    <div class="sidebar-nav">
+
+      <!-- 1º Período -->
+      <div class="periodo-group" id="grp1">
+        <div class="periodo-header" onclick="toggleGroup('grp1')">
+          <div class="periodo-dot" style="background:var(--p1)"></div>
+          <span class="ph-label" style="color:var(--p1)">1º Período</span>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="periodo-items">
+          <button class="nav-btn p1n" onclick="showSection('historia')"><i class="fas fa-landmark ni"></i>História</button>
+          <button class="nav-btn p1n" onclick="showSection('epistemologia')"><i class="fas fa-flask ni"></i>Epistemologia</button>
+          <button class="nav-btn p1n" onclick="showSection('processos')"><i class="fas fa-brain ni"></i>Processos Psicológicos</button>
+          <button class="nav-btn p1n" onclick="showSection('pesquisa')"><i class="fas fa-microscope ni"></i>Pesquisa</button>
+          <button class="nav-btn p1n" onclick="showSection('etica')"><i class="fas fa-balance-scale ni"></i>Ética</button>
+          <button class="nav-btn p1n" onclick="showSection('integrativo')"><i class="fas fa-sitemap ni"></i>Integração Final</button>
+          <button class="nav-btn p1n" onclick="showSection('quiz')"><i class="fas fa-question-circle ni"></i>Quiz 1º Período</button>
+        </div>
+      </div>
+
+      <!-- 2º Período -->
+      <div class="periodo-group" id="grp2">
+        <div class="periodo-header" onclick="toggleGroup('grp2')">
+          <div class="periodo-dot" style="background:var(--p2)"></div>
+          <span class="ph-label" style="color:var(--p2)">2º Período</span>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="periodo-items">
+          <button class="nav-btn p2n" onclick="showSection('neuroanatomia')"><i class="fas fa-dna ni"></i>Neuroanatomia</button>
+          <button class="nav-btn p2n" onclick="showSection('desenvolvimento')"><i class="fas fa-child ni"></i>Desenvolvimento</button>
+          <button class="nav-btn p2n" onclick="showSection('personalidade')"><i class="fas fa-user ni"></i>Personalidade</button>
+          <button class="nav-btn p2n" onclick="showSection('quiz2')"><i class="fas fa-question-circle ni"></i>Quiz 2º Período</button>
+        </div>
+      </div>
+
+      <!-- 3º Período -->
+      <div class="periodo-group" id="grp3">
+        <div class="periodo-header" onclick="toggleGroup('grp3')">
+          <div class="periodo-dot" style="background:var(--p3)"></div>
+          <span class="ph-label" style="color:var(--p3)">3º Período</span>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="periodo-items">
+          <button class="nav-btn p3n" onclick="showSection('teorias')"><i class="fas fa-book ni"></i>Teorias Psicológicas</button>
+          <button class="nav-btn p3n" onclick="showSection('desenvolvimento2')"><i class="fas fa-seedling ni"></i>Psic. do Desenvolvimento</button>
+          <button class="nav-btn p3n" onclick="showSection('metodos')"><i class="fas fa-chart-bar ni"></i>Métodos de Pesquisa</button>
+          <button class="nav-btn p3n" onclick="showSection('psicopatologia')"><i class="fas fa-heartbeat ni"></i>Psicopatologia</button>
+          <button class="nav-btn p3n" onclick="showSection('intervencoes')"><i class="fas fa-hands-helping ni"></i>Intervenções e Terapias</button>
+          <button class="nav-btn p3n" onclick="showSection('quiz3')"><i class="fas fa-question-circle ni"></i>Quiz 3º Período</button>
+        </div>
+      </div>
+
+      <!-- 4º Período -->
+      <div class="periodo-group" id="grp4">
+        <div class="periodo-header" onclick="toggleGroup('grp4')">
+          <div class="periodo-dot" style="background:var(--p4)"></div>
+          <span class="ph-label" style="color:var(--p4)">4º Período</span>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="periodo-items">
+          <button class="nav-btn p4n" onclick="showSection('socialgeral')"><i class="fas fa-users ni"></i>Psicologia Social</button>
+          <button class="nav-btn p4n" onclick="showSection('socialidentidade')"><i class="fas fa-id-card ni"></i>Identidade Social</button>
+          <button class="nav-btn p4n" onclick="showSection('sociallinguagem')"><i class="fas fa-comments ni"></i>Linguagem e Representações</button>
+          <button class="nav-btn p4n" onclick="showSection('socialinstituicoes')"><i class="fas fa-building ni"></i>Família, Escola e Trabalho</button>
+          <button class="nav-btn p4n" onclick="showSection('socialbrasil')"><i class="fas fa-map-marker-alt ni"></i>Psic. Social no Brasil</button>
+          <button class="nav-btn p4n" onclick="showSection('quiz4')"><i class="fas fa-question-circle ni"></i>Quiz 4º Período</button>
+        </div>
+      </div>
+
+      <!-- 5º Período -->
+      <div class="periodo-group" id="grp5">
+        <div class="periodo-header" onclick="toggleGroup('grp5')">
+          <div class="periodo-dot" style="background:var(--p5)"></div>
+          <span class="ph-label" style="color:var(--p5)">5º Período</span>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="periodo-items">
+          <button class="nav-btn p5n" onclick="showSection('desenvolvimental')"><i class="fas fa-baby ni"></i>Desenvolvimento Humano</button>
+          <button class="nav-btn p5n" onclick="showSection('educacao')"><i class="fas fa-graduation-cap ni"></i>Psic. da Educação</button>
+          <button class="nav-btn p5n" onclick="showSection('clinica')"><i class="fas fa-couch ni"></i>Psicologia Clínica I</button>
+          <button class="nav-btn p5n" onclick="showSection('estagio')"><i class="fas fa-clipboard ni"></i>Estágio Supervisionado I</button>
+          <button class="nav-btn p5n" onclick="showSection('trabalho')"><i class="fas fa-briefcase ni"></i>Psic. do Trabalho</button>
+          <button class="nav-btn p5n" onclick="showSection('quiz5')"><i class="fas fa-question-circle ni"></i>Quiz 5º Período</button>
+        </div>
+      </div>
+
+      <!-- 6º Período -->
+      <div class="periodo-group" id="grp6">
+        <div class="periodo-header" onclick="toggleGroup('grp6')">
+          <div class="periodo-dot" style="background:var(--p6)"></div>
+          <span class="ph-label" style="color:var(--p6)">6º Período</span>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="periodo-items">
+          <button class="nav-btn p6n" onclick="showSection('clinica2')"><i class="fas fa-puzzle-piece ni"></i>Psicologia Clínica II</button>
+          <button class="nav-btn p6n" onclick="showSection('hospitalar')"><i class="fas fa-hospital ni"></i>Psicologia Hospitalar</button>
+          <button class="nav-btn p6n" onclick="showSection('infancia')"><i class="fas fa-child ni"></i>Psic. da Infância</button>
+          <button class="nav-btn p6n" onclick="showSection('trabalho2')"><i class="fas fa-building ni"></i>Psic. Organizacional II</button>
+          <button class="nav-btn p6n" onclick="showSection('estagio2')"><i class="fas fa-file-alt ni"></i>Estágio Supervisionado II</button>
+          <button class="nav-btn p6n" onclick="showSection('quiz6')"><i class="fas fa-question-circle ni"></i>Quiz 6º Período</button>
+        </div>
+      </div>
+
+      <!-- 7º Período -->
+      <div class="periodo-group" id="grp7">
+        <div class="periodo-header" onclick="toggleGroup('grp7')">
+          <div class="periodo-dot" style="background:var(--p7)"></div>
+          <span class="ph-label" style="color:var(--p7)">7º Período</span>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="periodo-items">
+          <button class="nav-btn p7n" onclick="showSection('psicoterapia')"><i class="fas fa-bullseye ni"></i>Teorias Psicoterápicas</button>
+          <button class="nav-btn p7n" onclick="showSection('psicopatologia2')"><i class="fas fa-search ni"></i>Psicopatologia II</button>
+          <button class="nav-btn p7n" onclick="showSection('orgtrabalho2')"><i class="fas fa-industry ni"></i>Psic. Organizacional II</button>
+          <button class="nav-btn p7n" onclick="showSection('comunitaria')"><i class="fas fa-hands ni"></i>Psicologia Comunitária</button>
+          <button class="nav-btn p7n" onclick="showSection('estagio3')"><i class="fas fa-map-pin ni"></i>Estágio Supervisionado III</button>
+          <button class="nav-btn p7n" onclick="showSection('quiz7')"><i class="fas fa-question-circle ni"></i>Quiz 7º Período</button>
+        </div>
+      </div>
+
+      <!-- 8º Período -->
+      <div class="periodo-group" id="grp8">
+        <div class="periodo-header" onclick="toggleGroup('grp8')">
+          <div class="periodo-dot" style="background:var(--p8)"></div>
+          <span class="ph-label" style="color:var(--p8)">8º Período</span>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="periodo-items">
+          <button class="nav-btn p8n" onclick="showSection('clinica3')"><i class="fas fa-brain ni"></i>Psicologia Clínica III</button>
+          <button class="nav-btn p8n" onclick="showSection('saudemental')"><i class="fas fa-heartbeat ni"></i>Psicologia da Saúde Mental</button>
+          <button class="nav-btn p8n" onclick="showSection('juridica')"><i class="fas fa-gavel ni"></i>Psicologia Jurídica/Forense</button>
+          <button class="nav-btn p8n" onclick="showSection('crise')"><i class="fas fa-exclamation-triangle ni"></i>Intervenções em Crise</button>
+          <button class="nav-btn p8n" onclick="showSection('estagio4')"><i class="fas fa-graduation-cap ni"></i>Estágio Supervisionado IV</button>
+          <button class="nav-btn p8n" onclick="showSection('quiz8')"><i class="fas fa-question-circle ni"></i>Quiz 8º Período</button>
+        </div>
+      </div>
+
+      <!-- 9º Período -->
+      <div class="periodo-group" id="grp9">
+        <div class="periodo-header" onclick="toggleGroup('grp9')">
+          <div class="periodo-dot" style="background:var(--p9)"></div>
+          <span class="ph-label" style="color:var(--p9)">9º Período</span>
+          <i class="fas fa-chevron-down chevron"></i>
+        </div>
+        <div class="periodo-items">
+          <button class="nav-btn p9n" onclick="showSection('clinica4')"><i class="fas fa-magic ni"></i>Psicologia Clínica IV</button>
+          <button class="nav-btn p9n" onclick="showSection('psicoterapia2')"><i class="fas fa-puzzle-piece ni"></i>Tópicos Avançados em Psicoterapia</button>
+          <button class="nav-btn p9n" onclick="showSection('estagio5')"><i class="fas fa-trophy ni"></i>Estágio Supervisionado V</button>
+          <button class="nav-btn p9n" onclick="showSection('etica2')"><i class="fas fa-scroll ni"></i>Ética e Legislação</button>
+          <button class="nav-btn p9n" onclick="showSection('pesquisa2')"><i class="fas fa-flask ni"></i>Iniciação à Pesquisa / TCC I</button>
+          <button class="nav-btn p9n" onclick="showSection('quiz9')"><i class="fas fa-question-circle ni"></i>Quiz 9º Período</button>
+        </div>
+      </div>
+
+    </div><!-- /sidebar-nav -->
+
+    <!-- Progresso -->
+    <div class="sidebar-progress">
+      <div class="sp-title">Progresso</div>
+      <div class="prog-row"><span class="prog-lbl">P1</span><div class="prog-track"><div class="prog-fill pf1" id="progressBar"></div></div><span class="prog-pct" id="pct1">0%</span></div>
+      <div class="prog-row"><span class="prog-lbl">P2</span><div class="prog-track"><div class="prog-fill pf2" id="progressBar2"></div></div><span class="prog-pct" id="pct2">0%</span></div>
+      <div class="prog-row"><span class="prog-lbl">P3</span><div class="prog-track"><div class="prog-fill pf3" id="progressBar3"></div></div><span class="prog-pct" id="pct3">0%</span></div>
+      <div class="prog-row"><span class="prog-lbl">P4</span><div class="prog-track"><div class="prog-fill pf4" id="progressBar4"></div></div><span class="prog-pct" id="pct4">0%</span></div>
+      <div class="prog-row"><span class="prog-lbl">P5</span><div class="prog-track"><div class="prog-fill pf5" id="progressBar5"></div></div><span class="prog-pct" id="pct5">0%</span></div>
+      <div class="prog-row"><span class="prog-lbl">P6</span><div class="prog-track"><div class="prog-fill pf6" id="progressBar6"></div></div><span class="prog-pct" id="pct6">0%</span></div>
+      <div class="prog-row"><span class="prog-lbl">P7</span><div class="prog-track"><div class="prog-fill pf7" id="progressBar7"></div></div><span class="prog-pct" id="pct7">0%</span></div>
+      <div class="prog-row"><span class="prog-lbl">P8</span><div class="prog-track"><div class="prog-fill pf8" id="progressBar8"></div></div><span class="prog-pct" id="pct8">0%</span></div>
+      <div class="prog-row"><span class="prog-lbl">P9</span><div class="prog-track"><div class="prog-fill pf9" id="progressBar9"></div></div><span class="prog-pct" id="pct9">0%</span></div>
+    </div>
+  </div><!-- /sidebar -->
+
+  <!-- ── CONTENT WRAPPER ── -->
+  <div class="content-wrapper">
+
+    <!-- Header -->
+    <div class="content-header">
+      <div class="hdr-left">
+        <span class="period-tag" id="hdrPeriodTag">1º Período</span>
+        <span class="hdr-sep"><i class="fas fa-chevron-right" style="font-size:9px"></i></span>
+        <span class="hdr-section" id="hdrSection">História</span>
+      </div>
+      <div class="hdr-right">
+        <span class="counter-text" id="hdrCounter">1 / 29</span>
+      </div>
+    </div>
+
+    <!-- Conteúdo -->
+    <div class="content">
+
+      <!-- ══ 1º PERÍODO ══ -->
+      <div id="historia" class="section">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(56,189,248,.15)">🏛️</div>
+          <h3>História da Psicologia</h3>
+          <span class="sec-badge" style="background:rgba(56,189,248,.15);color:#38bdf8">1º Período</span>
+        </div>
+        <details open><summary>Definição Formal</summary>
+          <div class="box">A História da Psicologia investiga a formação da Psicologia enquanto ciência autônoma, analisando a transição da filosofia para o método experimental.<br><br>Envolve:<br>• Mudanças paradigmáticas<br>• Transformações metodológicas<br>• Disputas epistemológicas<br>• Influências sociais e políticas<br><br>A Psicologia não nasce como ciência pura, mas como campo híbrido entre Filosofia, Medicina e Fisiologia.</div>
+        </details>
+        <details><summary>Escolas Fundamentais</summary>
+          <div class="box"><b>Estruturalismo (Wundt)</b><br>Objetivo: decompor a consciência em elementos básicos.<br>Método: introspecção controlada.<br>Limitação: subjetividade e baixa replicabilidade.<br><br><b>Funcionalismo (William James)</b><br>Foco na função adaptativa dos processos mentais.<br>Influência do evolucionismo de Darwin.<br><br><b>Behaviorismo (Watson e Skinner)</b><br>Objeto: comportamento observável.<br>Rejeição do mentalismo.<br>Ênfase em controle experimental.<br><br><b>Psicanálise (Freud)</b><br>Introdução do inconsciente dinâmico.<br>Estrutura psíquica: Id, Ego e Superego.<br>Método clínico e interpretação.<br><br><b>Cognitivismo (Neisser)</b><br>Mente como sistema de processamento de informação.<br>Integração com neurociência e computação.</div>
+        </details>
+        <details><summary>Experimentos Clássicos</summary>
+          <div class="box"><b>Pavlov</b> – Condicionamento clássico: associação estímulo-resposta.<br><b>Skinner</b> – Condicionamento operante: reforço e punição.<br><b>Ebbinghaus</b> – Curva do esquecimento e memória quantitativa.<br><br>Esses experimentos consolidaram o modelo experimental na Psicologia.</div>
+        </details>
+        <details><summary>Debate Epistemológico</summary>
+          <div class="box advanced">A Psicologia é multiparadigmática.<br><br>Diferente das ciências naturais unificadas, ela abriga múltiplas abordagens coexistentes.<br><br>Isso gera:<br>• Pluralidade teórica<br>• Tensões metodológicas<br>• Diversidade de práticas<br><br>Essa característica é força e fragilidade ao mesmo tempo.</div>
+        </details>
+      </div>
+
+      <div id="epistemologia" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(56,189,248,.15)">🔬</div>
+          <h3>Fundamentos Epistemológicos</h3>
+          <span class="sec-badge" style="background:rgba(56,189,248,.15);color:#38bdf8">1º Período</span>
+        </div>
+        <details open><summary>Critérios de Cientificidade</summary>
+          <div class="box"><b>Falsificabilidade (Popper)</b><br>Uma teoria deve poder ser refutada por evidências.<br><br><b>Paradigmas (Kuhn)</b><br>Ciência evolui por revoluções paradigmáticas.<br><br><b>Validade Interna</b> – Controle das variáveis.<br><b>Validade Externa</b> – Generalização dos resultados.</div>
+        </details>
+        <details><summary>Correntes Fundamentais</summary>
+          <div class="box"><b>Empirismo</b> – Conhecimento pela experiência.<br><b>Racionalismo</b> – Conhecimento pela razão.<br><b>Positivismo</b> – Ênfase no método científico.<br><b>Falsificacionismo</b> – Teste rigoroso de hipóteses.<br><br>A Psicologia dialoga com todas essas correntes.</div>
+        </details>
+        <details><summary>Crise de Replicabilidade</summary>
+          <div class="box advanced">Estudos clássicos falharam ao serem replicados.<br><br>Isso levou a:<br>• Pré-registro de hipóteses<br>• Compartilhamento de dados<br>• Ciência aberta<br><br>Impacto: maior rigor metodológico contemporâneo.</div>
+        </details>
+      </div>
+
+      <div id="processos" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(56,189,248,.15)">🧠</div>
+          <h3>Processos Psicológicos Básicos</h3>
+          <span class="sec-badge" style="background:rgba(56,189,248,.15);color:#38bdf8">1º Período</span>
+        </div>
+        <details open><summary>Estrutura Geral</summary>
+          <div class="box">• Sensação – captação física do estímulo.<br>• Percepção – organização e interpretação.<br>• Atenção – seleção de estímulos.<br>• Memória – armazenamento e recuperação.<br>• Linguagem – sistema simbólico.<br>• Pensamento – manipulação cognitiva.<br>• Emoção – resposta psicofisiológica.<br>• Aprendizagem – modificação comportamental.</div>
+        </details>
+        <details><summary>Memória</summary>
+          <div class="box">Modelo multiarmazenamento: Sensorial, Curto prazo, Longo prazo.<br><br>Estruturas cerebrais: Hipocampo (consolidação), Amígdala (memória emocional).<br><br>Fenômenos: Esquecimento, Interferência, Reconsolidação.</div>
+        </details>
+        <details><summary>Aprendizagem</summary>
+          <div class="box"><b>Pavlov</b> – associação estímulo-resposta.<br><b>Skinner</b> – reforço positivo e negativo.<br><b>Bandura</b> – aprendizagem observacional.<br><br>Aprendizagem envolve fatores biológicos, ambientais e sociais.</div>
+        </details>
+      </div>
+
+      <div id="pesquisa" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(56,189,248,.15)">🔭</div>
+          <h3>Introdução à Pesquisa</h3>
+          <span class="sec-badge" style="background:rgba(56,189,248,.15);color:#38bdf8">1º Período</span>
+        </div>
+        <details open><summary>Método Científico</summary>
+          <div class="box">1. Formulação da hipótese<br>2. Operacionalização das variáveis<br>3. Coleta de dados<br>4. Análise estatística<br>5. Interpretação<br>6. Replicação</div>
+        </details>
+        <details><summary>Tipos de Estudo</summary>
+          <div class="box"><b>Experimental</b> – manipulação direta.<br><b>Correlacional</b> – associação entre variáveis.<br><b>Quase-experimental</b> – controle parcial.</div>
+        </details>
+        <details><summary>Estatística Essencial</summary>
+          <div class="box advanced">• p-valor – probabilidade sob hipótese nula.<br>• Tamanho de efeito – magnitude real.<br>• Intervalo de confiança – precisão estimada.</div>
+        </details>
+      </div>
+
+      <div id="etica" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(56,189,248,.15)">⚖️</div>
+          <h3>Ética Profissional</h3>
+          <span class="sec-badge" style="background:rgba(56,189,248,.15);color:#38bdf8">1º Período</span>
+        </div>
+        <details open><summary>Princípios Fundamentais</summary>
+          <div class="box">• Respeito à dignidade humana<br>• Responsabilidade social<br>• Competência técnica<br>• Sigilo profissional<br>• Autonomia do cliente</div>
+        </details>
+        <details><summary>Dilemas Éticos</summary>
+          <div class="box advanced">• Quebra de sigilo em risco de vida<br>• Relações duplas<br>• Limites da atuação profissional<br>• Responsabilidade legal</div>
+        </details>
+      </div>
+
+      <div id="integrativo" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(56,189,248,.15)">🗺️</div>
+          <h3>Integração Sistêmica</h3>
+          <span class="sec-badge" style="background:rgba(56,189,248,.15);color:#38bdf8">1º Período</span>
+        </div>
+        <div class="box">História → define paradigmas.<br>Epistemologia → define ciência.<br>Pesquisa → testa hipóteses.<br>Processos → objeto de estudo.<br>Ética → regula aplicação.</div>
+      </div>
+
+      <div id="quiz" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(56,189,248,.15)">❓</div>
+          <h3>Quiz — 1º Período</h3>
+          <span class="sec-badge" style="background:rgba(56,189,248,.15);color:#38bdf8">1º Período</span>
+        </div>
+        <div class="quiz-wrap">
+          <div class="quiz-q">
+            <p>1) A Psicologia é considerada multiparadigmática porque:</p>
+            <label class="quiz-opt"><input type="radio" name="q1" value="1"><label>Não possui um único paradigma dominante</label></label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="0"><label>É exclusivamente biológica</label></label>
+          </div>
+          <div class="quiz-q">
+            <p>2) Correlação implica causalidade?</p>
+            <label class="quiz-opt"><input type="radio" name="q2" value="0"><label>Sim</label></label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="1"><label>Não</label></label>
+          </div>
+          <button class="btn-quiz" onclick="calculateScore()"><i class="fas fa-check-circle"></i> Ver Resultado</button>
+          <div class="quiz-result" id="result" style="display:none"></div>
+        </div>
+      </div>
+
+      <!-- ══ 2º PERÍODO ══ -->
+      <div id="neuroanatomia" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(167,139,250,.15)">🧬</div>
+          <h3>Neuroanatomia e Neurofisiologia</h3>
+          <span class="sec-badge" style="background:rgba(167,139,250,.15);color:#a78bfa">2º Período</span>
+        </div>
+        <details open><summary>Sistema Nervoso Central</summary>
+          <div class="box">O SNC é composto por encéfalo e medula espinhal.<br><br>• Cérebro → funções cognitivas superiores<br>• Cerebelo → coordenação e equilíbrio<br>• Troncoencefálico → funções vitais</div>
+        </details>
+        <details><summary>Lobos Cerebrais</summary>
+          <div class="box">• <b>Frontal:</b> funções executivas, planejamento, controle inibitório.<br>• <b>Parietal:</b> percepção sensorial e integração espacial.<br>• <b>Temporal:</b> memória e linguagem.<br>• <b>Occipital:</b> processamento visual.</div>
+        </details>
+        <details><summary>Neurotransmissores</summary>
+          <div class="box">• <b>Dopamina:</b> sistema de recompensa; ligada a vício e esquizofrenia.<br>• <b>Serotonina:</b> regulação do humor; associada à depressão.<br>• <b>Noradrenalina:</b> resposta ao estresse.<br>• <b>GABA:</b> principal inibitório.<br>• <b>Glutamato:</b> principal excitatório.</div>
+        </details>
+      </div>
+
+      <div id="desenvolvimento" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(167,139,250,.15)">👶</div>
+          <h3>Psicologia do Desenvolvimento</h3>
+          <span class="sec-badge" style="background:rgba(167,139,250,.15);color:#a78bfa">2º Período</span>
+        </div>
+        <details open><summary>Jean Piaget</summary>
+          <div class="box">• Sensório-motor (0–2 anos)<br>• Pré-operatório (2–7 anos)<br>• Operatório concreto (7–11 anos)<br>• Operatório formal (12+)<br><br>Conceitos de assimilação e acomodação.</div>
+        </details>
+        <details><summary>Lev Vygotsky</summary>
+          <div class="box">Enfatizou o papel do contexto social. Criou o conceito de Zona de Desenvolvimento Proximal (ZDP). A linguagem é instrumento fundamental de mediação cognitiva.</div>
+        </details>
+        <details><summary>Erik Erikson</summary>
+          <div class="box">Oito estágios psicossociais. Cada fase possui um conflito central.<br><br>• Confiança vs Desconfiança<br>• Autonomia vs Vergonha<br>• Identidade vs Confusão de papéis</div>
+        </details>
+      </div>
+
+      <div id="personalidade" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(167,139,250,.15)">👤</div>
+          <h3>Teorias da Personalidade</h3>
+          <span class="sec-badge" style="background:rgba(167,139,250,.15);color:#a78bfa">2º Período</span>
+        </div>
+        <details open><summary>Sigmund Freud</summary>
+          <div class="box">• Id → instintos<br>• Ego → mediação com a realidade<br>• Superego → normas internalizadas<br><br>Mecanismos de defesa: repressão, projeção.</div>
+        </details>
+        <details><summary>Behaviorismo</summary>
+          <div class="box">• Pavlov → condicionamento clássico<br>• Skinner → condicionamento operante<br><br>Comportamentos são moldados por reforço e punição.</div>
+        </details>
+        <details><summary>Humanismo</summary>
+          <div class="box">• Maslow → Hierarquia das Necessidades<br>• Rogers → Aceitação positiva incondicional<br><br>Ênfase na autorrealização e crescimento pessoal.</div>
+        </details>
+      </div>
+
+      <div id="quiz2" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(167,139,250,.15)">❓</div>
+          <h3>Quiz — 2º Período</h3>
+          <span class="sec-badge" style="background:rgba(167,139,250,.15);color:#a78bfa">2º Período</span>
+        </div>
+        <div class="quiz-wrap">
+          <div class="quiz-q">
+            <p>1) O córtex pré-frontal está ligado a:</p>
+            <label class="quiz-opt"><input type="radio" name="p2q1" value="1"><label>Funções executivas</label></label>
+            <label class="quiz-opt"><input type="radio" name="p2q1" value="0"><label>Processamento visual</label></label>
+          </div>
+          <div class="quiz-q">
+            <p>2) A Zona de Desenvolvimento Proximal foi proposta por:</p>
+            <label class="quiz-opt"><input type="radio" name="p2q2" value="1"><label>Vygotsky</label></label>
+            <label class="quiz-opt"><input type="radio" name="p2q2" value="0"><label>Freud</label></label>
+          </div>
+          <div class="quiz-q">
+            <p>3) A dopamina está associada principalmente a:</p>
+            <label class="quiz-opt"><input type="radio" name="p2q3" value="1"><label>Sistema de recompensa</label></label>
+            <label class="quiz-opt"><input type="radio" name="p2q3" value="0"><label>Equilíbrio motor exclusivo</label></label>
+          </div>
+          <button class="btn-quiz" onclick="resultado()"><i class="fas fa-check-circle"></i> Ver Resultado</button>
+          <div class="quiz-result" id="res" style="display:none"></div>
+        </div>
+      </div>
+
+      <!-- ══ 3º PERÍODO ══ -->
+      <div id="teorias" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(52,211,153,.15)">📚</div>
+          <h3>Teorias Psicológicas</h3>
+          <span class="sec-badge" style="background:rgba(52,211,153,.15);color:#34d399">3º Período</span>
+        </div>
+        <details open><summary>Psicanálise</summary>
+          <div class="box"><b>Sigmund Freud:</b><br><b>Inconsciente:</b> Parte da mente que guarda pensamentos, memórias e desejos reprimidos.<br><br><b>Estrutura da Personalidade:</b><br>• Id: Impulsos primitivos e desejos<br>• Ego: Parte racional que medeia entre o id e a realidade<br>• Superego: Moralidade e normas socializadas<br><br><b>Mecanismos de Defesa:</b> Estratégias inconscientes para lidar com conflitos emocionais.</div>
+        </details>
+        <details><summary>Behaviorismo</summary>
+          <div class="box"><b>Conceito:</b> Estudo do comportamento observável, descartando processos mentais.<br><br>• Pavlov: Condicionamento clássico<br>• Skinner: Condicionamento operante<br><br><b>Aplicações:</b> Modificação de comportamento, terapia comportamental.</div>
+        </details>
+        <details><summary>Humanismo</summary>
+          <div class="box"><b>Foco:</b> Valorizar a experiência humana e a autorrealização.<br><br>• Carl Rogers: Terapia centrada no cliente, empatia e aceitação incondicional<br>• Abraham Maslow: Hierarquia das necessidades, culminando na autorrealização.</div>
+        </details>
+      </div>
+
+      <div id="desenvolvimento2" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(52,211,153,.15)">🌱</div>
+          <h3>Psicologia do Desenvolvimento</h3>
+          <span class="sec-badge" style="background:rgba(52,211,153,.15);color:#34d399">3º Período</span>
+        </div>
+        <details open><summary>Jean Piaget</summary>
+          <div class="box"><b>Estágios do desenvolvimento cognitivo:</b><br>• Sensório-motor (0-2 anos)<br>• Pré-operacional (2-7 anos)<br>• Operações concretas (7-11 anos)<br>• Operações formais (a partir dos 12 anos)</div>
+        </details>
+        <details><summary>Erik Erikson</summary>
+          <div class="box"><b>Estágios do desenvolvimento psicossocial:</b><br>• Confiança vs. Desconfiança (0-1 ano)<br>• Autonomia vs. Vergonha (1-3 anos)<br>• Iniciativa vs. Culpa (3-6 anos)<br>• Identidade vs. Confusão de Papéis (12-18 anos)<br><br>Influência do ambiente social e cultural no desenvolvimento.</div>
+        </details>
+      </div>
+
+      <div id="metodos" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(52,211,153,.15)">📊</div>
+          <h3>Métodos de Pesquisa</h3>
+          <span class="sec-badge" style="background:rgba(52,211,153,.15);color:#34d399">3º Período</span>
+        </div>
+        <details open><summary>Métodos Qualitativos e Quantitativos</summary>
+          <div class="box"><b>Qualitativos:</b> Entrevistas, grupos focais, observação participante (exploração profunda).<br><br><b>Quantitativos:</b> Questionários, experimentos controlados (coleta de dados numéricos).</div>
+        </details>
+        <details><summary>Ética na Pesquisa</summary>
+          <div class="box advanced"><b>Consentimento Informado:</b> Participantes devem ser informados sobre o estudo e consentir.<br><br><b>Confidencialidade:</b> Proteção das informações pessoais dos participantes.<br><br><b>Proteção dos Participantes:</b> Minimizar riscos e garantir bem-estar.</div>
+        </details>
+      </div>
+
+      <div id="psicopatologia" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(52,211,153,.15)">💊</div>
+          <h3>Psicopatologia</h3>
+          <span class="sec-badge" style="background:rgba(52,211,153,.15);color:#34d399">3º Período</span>
+        </div>
+        <details open><summary>Transtornos Comuns</summary>
+          <div class="box"><b>Depressão:</b> Tristeza persistente, perda de interesse, fadiga.<br><br><b>Ansiedade:</b> Transtornos de ansiedade generalizada, fobias, ataques de pânico.<br><br><b>Transtornos de Personalidade:</b> Ex: borderline, antissocial.</div>
+        </details>
+        <details><summary>Diagnóstico e Tratamento</summary>
+          <div class="box"><b>DSM-5:</b> Manual de diagnóstico e estatística de transtornos mentais.<br><br><b>Tratamentos:</b> Terapias, medicamentos, intervenções psicossociais.</div>
+        </details>
+      </div>
+
+      <div id="intervencoes" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(52,211,153,.15)">🤝</div>
+          <h3>Intervenções e Terapias</h3>
+          <span class="sec-badge" style="background:rgba(52,211,153,.15);color:#34d399">3º Período</span>
+        </div>
+        <details open><summary>Terapia Cognitivo-Comportamental (TCC)</summary>
+          <div class="box">Foco na identificação e modificação de pensamentos disfuncionais. Técnicas incluem reestruturação cognitiva e exposição.</div>
+        </details>
+        <details><summary>Terapia Psicodinâmica</summary>
+          <div class="box">Exploração de conflitos inconscientes e experiências passadas. Uso de técnicas como associação livre e análise de sonhos.</div>
+        </details>
+        <details><summary>Terapia Humanista</summary>
+          <div class="box">Ênfase na autoexploração e no crescimento pessoal. Criação de um ambiente terapêutico seguro e acolhedor.</div>
+        </details>
+      </div>
+
+      <div id="quiz3" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(52,211,153,.15)">❓</div>
+          <h3>Quiz — 3º Período</h3>
+          <span class="sec-badge" style="background:rgba(52,211,153,.15);color:#34d399">3º Período</span>
+        </div>
+        <div class="quiz-wrap">
+          <div class="quiz-q">
+            <p>1) O Id representa:</p>
+            <label class="quiz-opt"><input type="radio" name="p3q1" value="1"><label>Os impulsos primitivos e desejos</label></label>
+            <label class="quiz-opt"><input type="radio" name="p3q1" value="0"><label>A parte racional da mente</label></label>
+          </div>
+          <div class="quiz-q">
+            <p>2) Quem criou a Hierarquia das Necessidades?</p>
+            <label class="quiz-opt"><input type="radio" name="p3q2" value="1"><label>Maslow</label></label>
+            <label class="quiz-opt"><input type="radio" name="p3q2" value="0"><label>Freud</label></label>
+          </div>
+          <div class="quiz-q">
+            <p>3) O DSM-5 é:</p>
+            <label class="quiz-opt"><input type="radio" name="p3q3" value="1"><label>Manual de diagnóstico de transtornos mentais</label></label>
+            <label class="quiz-opt"><input type="radio" name="p3q3" value="0"><label>Uma teoria da personalidade</label></label>
+          </div>
+          <button class="btn-quiz" onclick="resultado3()"><i class="fas fa-check-circle"></i> Ver Resultado</button>
+          <div class="quiz-result" id="res3" style="display:none"></div>
+        </div>
+      </div>
+
+      <!-- ══ 4º PERÍODO ══ -->
+      <div id="socialgeral" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(251,146,60,.15)">👥</div>
+          <h3>Psicologia Social</h3>
+          <span class="sec-badge" style="background:rgba(251,146,60,.15);color:#fb923c">4º Período</span>
+        </div>
+        <details open><summary>Objetivo Central</summary>
+          <div class="box">Estudar o comportamento humano em contexto social: como normas, grupos, poder, linguagem e instituições influenciam percepção, atitudes, emoções e ações.</div>
+        </details>
+        <details><summary>Psicologia vs Psicologia Social</summary>
+          <div class="box"><b>Psicologia geral:</b> foca o indivíduo como tal (cognição, emoções, personalidade).<br><br><b>Psicologia Social:</b> foca o indivíduo como ser em relação (grupos, estruturas, poder, cultura).</div>
+        </details>
+        <details><summary>Como nos tornamos sociais</summary>
+          <div class="box">• Desde o nascimento somos situados em papéis sociais (filho, aluno, gênero, classe etc.)<br>• A individualidade muda de acordo com o papel que desempenhamos<br>• Exemplo: um trabalhador que segue regras no ambiente profissional, mas reage de forma mais "livre" em outros contextos.</div>
+        </details>
+      </div>
+
+      <div id="socialidentidade" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(251,146,60,.15)">🪪</div>
+          <h3>Identidade Social e Consciência de Si</h3>
+          <span class="sec-badge" style="background:rgba(251,146,60,.15);color:#fb923c">4º Período</span>
+        </div>
+        <details open><summary>Identidade Social</summary>
+          <div class="box"><b>Identidade</b> = a resposta a "quem sou eu?" em termos de grupo, gênero, classe, etnia, juventude, orientação sexual etc.<br><br>Essa identidade se constrói ao confrontar a história pessoal com a história coletiva.</div>
+        </details>
+        <details><summary>Aplicação Clínica/Psicossocial</summary>
+          <div class="box">Ao questionar papéis sociais, o psicólogo pode revelar processos de exploração, exclusão ou violência simbólica.</div>
+        </details>
+      </div>
+
+      <div id="sociallinguagem" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(251,146,60,.15)">💬</div>
+          <h3>Linguagem e Representações Sociais</h3>
+          <span class="sec-badge" style="background:rgba(251,146,60,.15);color:#fb923c">4º Período</span>
+        </div>
+        <details open><summary>A Linguagem</summary>
+          <div class="box">A linguagem organiza e generaliza experiências, tornando possíveis comunicação, crítica e também controle.<br><br>Em Psicologia Social, pensamento, fala e ação são inseparáveis.</div>
+        </details>
+        <details><summary>Exemplos de Uso da Linguagem</summary>
+          <div class="box">• <b>Hipnose:</b> uso da fala para direcionar a percepção e a ação<br>• <b>Comando militar:</b> uso da ordem como instrumento de poder e obediência</div>
+        </details>
+      </div>
+
+      <div id="socialinstituicoes" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(251,146,60,.15)">🏫</div>
+          <h3>Família, Escola e Trabalho</h3>
+          <span class="sec-badge" style="background:rgba(251,146,60,.15);color:#fb923c">4º Período</span>
+        </div>
+        <details open><summary>Família</summary>
+          <div class="box">A família é a primeira instituição de socialização, onde se aprende normas, valores e papéis de gênero.<br><br>Exemplo: frases como "menino não chora" consolidam valores de gênero e controle emocional.</div>
+        </details>
+        <details><summary>Escola</summary>
+          <div class="box">A escola fragmenta saberes e organiza o conhecimento de forma hierárquica. Promove uma cultura de competição individualista.</div>
+        </details>
+        <details><summary>Trabalho e Classe Social</summary>
+          <div class="box">No capitalismo, o trabalho se caracteriza por alienação e por falsa consciência. A classe social surge da relação com o trabalho.</div>
+        </details>
+      </div>
+
+      <div id="socialbrasil" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(251,146,60,.15)">🇧🇷</div>
+          <h3>Psicologia Social no Brasil</h3>
+          <span class="sec-badge" style="background:rgba(251,146,60,.15);color:#fb923c">4º Período</span>
+        </div>
+        <details open><summary>Contexto Brasileiro</summary>
+          <div class="box">No Brasil, a área adapta modelos internacionais à realidade local de pobreza, racismo, desigualdade e violência.<br><br><b>Abrapso:</b> Associação Brasileira de Psicologia Social - valoriza a ação concreta.</div>
+        </details>
+        <details><summary>Histórico</summary>
+          <div class="box">• <b>Klineberg na USP (anos 1950):</b> trabalhos sobre clima organizacional<br>• <b>Lima (1979):</b> produções sobre Psicologia Social histórica e crítica</div>
+        </details>
+      </div>
+
+      <div id="quiz4" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(251,146,60,.15)">❓</div>
+          <h3>Quiz — 4º Período</h3>
+          <span class="sec-badge" style="background:rgba(251,146,60,.15);color:#fb923c">4º Período</span>
+        </div>
+        <div class="quiz-wrap">
+          <div class="quiz-q">
+            <p>1) A Psicologia Social estuda:</p>
+            <label class="quiz-opt"><input type="radio" name="p4q1" value="1"><label>O comportamento humano em contexto social</label></label>
+            <label class="quiz-opt"><input type="radio" name="p4q1" value="0"><label>Apenas processos cognitivos individuais</label></label>
+          </div>
+          <div class="quiz-q">
+            <p>2) A família é considerada:</p>
+            <label class="quiz-opt"><input type="radio" name="p4q2" value="1"><label>A primeira instituição de socialização</label></label>
+            <label class="quiz-opt"><input type="radio" name="p4q2" value="0"><label>Uma instituição secundária</label></label>
+          </div>
+          <div class="quiz-q">
+            <p>3) A Abrapso é:</p>
+            <label class="quiz-opt"><input type="radio" name="p4q3" value="1"><label>Associação Brasileira de Psicologia Social</label></label>
+            <label class="quiz-opt"><input type="radio" name="p4q3" value="0"><label>Um tipo de terapia</label></label>
+          </div>
+          <button class="btn-quiz" onclick="resultado4()"><i class="fas fa-check-circle"></i> Ver Resultado</button>
+          <div class="quiz-result" id="res4" style="display:none"></div>
+        </div>
+      </div>
+
+      <!-- ══ 5º PERÍODO ══ -->
+      <div id="desenvolvimental" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(244,114,182,.15)">🌿</div>
+          <h3>Desenvolvimento Humano</h3>
+          <span class="sec-badge" style="background:rgba(244,114,182,.15);color:#f472b6">5º Período</span>
+        </div>
+        <details open><summary>Foco</summary>
+          <div class="box">Entender todas as fases da vida (infância, adolescência, adultez, velhice) como processos contínuos, não só como "fases" isoladas.</div>
+        </details>
+        <details><summary>Desenvolvimento Contínuo</summary>
+          <div class="box">O que acontece na infância ecoa na velhice; nada "acaba e some".<br><b>Exemplo:</b> adulto com dificuldade em confiar em vínculos pode ter tido pouca acolhida na infância.</div>
+        </details>
+        <details><summary>Contexto Social e Histórico</summary>
+          <div class="box">Ser criança hoje, em cidade grande, é diferente de ser criança em outro tempo/espaço.<br><b>Exemplo:</b> criança que cresce em periferia vivencia desigualdade, violência e também resistência.</div>
+        </details>
+        <details><summary>Tarefas de Cada Fase</summary>
+          <div class="box">• Infância: vínculo, segurança, brincar<br>• Adultez: projetos, trabalho, parceria, cuidado com filhos/pais<br>• Velhice: sentido da vida, adaptação à perda, legado</div>
+        </details>
+        <details><summary>Aplicação Clínica</summary>
+          <div class="box advanced">"Que fase da vida essa pessoa está? Que tarefas foram prejudicadas?"<br><b>Exemplo:</b> adulto que não consegue se envolver afetivamente pode estar travado em conflitos de adolescência.</div>
+        </details>
+      </div>
+
+      <div id="educacao" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(244,114,182,.15)">🎓</div>
+          <h3>Psicologia da Educação</h3>
+          <span class="sec-badge" style="background:rgba(244,114,182,.15);color:#f472b6">5º Período</span>
+        </div>
+        <details open><summary>Foco</summary>
+          <div class="box">Entender como o ser humano aprende, como a escola o afeta e como o psicólogo pode atuar nesse contexto.</div>
+        </details>
+        <details><summary>Aprendizagem Completa</summary>
+          <div class="box">Não é só decorar para a prova; é também manter ânimo, vínculo e sentimento de competência.<br><b>Exemplo:</b> aluno que sabe a matéria mas "em branco" na prova por ansiedade.</div>
+        </details>
+        <details><summary>Fracasso Escolar</summary>
+          <div class="box">Não é só culpa do aluno: pode ser demanda pouco adequada, falta de vínculo, violência, pobreza.<br><b>Exemplo:</b> aluno que chega cansado, faminto ou traumatizado dificilmente rende.</div>
+        </details>
+        <details><summary>Psicólogo Escolar</summary>
+          <div class="box">Previne e intervém: trabalha com grupos, professores, família, projetos de convivência.<br><b>Exemplo:</b> encontros com professores para discutir como lidar com bullying.</div>
+        </details>
+      </div>
+
+      <div id="clinica" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(244,114,182,.15)">🛋️</div>
+          <h3>Psicologia Clínica I</h3>
+          <span class="sec-badge" style="background:rgba(244,114,182,.15);color:#f472b6">5º Período</span>
+        </div>
+        <details open><summary>Relação Terapêutica</summary>
+          <div class="box">O que muda é o jeito da escuta, a presença, a confiança, o tempo dedicado.<br><b>Exemplo:</b> paciente que nunca contou algo importante para ninguém fala na terapia.</div>
+        </details>
+        <details><summary>Escuta Além das Palavras</summary>
+          <div class="box">Observa corpo, emoção, silêncio, repetições.<br><b>Exemplo:</b> alguém que fala "tudo bem" com voz trêmula e lágrima segurada.</div>
+        </details>
+        <details><summary>Protagonismo do Paciente</summary>
+          <div class="box">O paciente é protagonista da própria história, não "caso".<br><b>Exemplo:</b> ajudar a pessoa a ver que ela escolhe como reagir.</div>
+        </details>
+        <details><summary>Autocuidado do Psicólogo</summary>
+          <div class="box advanced">O psicólogo clínico cuida de si também: risco de burnout, cruzamento de vínculos.<br><b>Exemplo:</b> ter apoio de supervisão, cuidar de lazer e saúde mental própria.</div>
+        </details>
+      </div>
+
+      <div id="estagio" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(244,114,182,.15)">📋</div>
+          <h3>Estágio Supervisionado I</h3>
+          <span class="sec-badge" style="background:rgba(244,114,182,.15);color:#f472b6">5º Período</span>
+        </div>
+        <details open><summary>Foco</summary>
+          <div class="box">Colocar a mão na massa, com supervisão: observar, registrar, participar de grupos, atender em nível inicial.</div>
+        </details>
+        <details><summary>Observação e Registro</summary>
+          <div class="box">Você aprende vendo como o profissional lida com conflito, silêncio, expectativas.<br><br>Anotação de sessões, observações e dúvidas ajuda a refletir e a crescer.</div>
+        </details>
+        <details><summary>Erros Conscientes</summary>
+          <div class="box">Você vai se sentir perdido, mas o erro orientado pela supervisão é aprendizado.<br><b>Exemplo:</b> chamar atenção de um grupo inteiro e depois refletir sobre o impacto.</div>
+        </details>
+        <details><summary>Ponte Teoria e Realidade</summary>
+          <div class="box advanced">O que aprende em sala se testa no mundo real.<br><b>Exemplo:</b> diferença entre o "ideal" e o que a rede de saúde oferece.</div>
+        </details>
+      </div>
+
+      <div id="trabalho" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(244,114,182,.15)">💼</div>
+          <h3>Psicologia do Trabalho</h3>
+          <span class="sec-badge" style="background:rgba(244,114,182,.15);color:#f472b6">5º Período</span>
+        </div>
+        <details open><summary>Trabalho e Identidade</summary>
+          <div class="box">Pode dar sentido, renda, pertencimento... mas também estresse, desgaste, violência.<br><b>Exemplo:</b> funcionário que se sente importante na empresa, mas exausto e pouco valorizado.</div>
+        </details>
+        <details><summary>Relações de Poder</summary>
+          <div class="box">Chefes, colegas, hierarquias, regras e metas influenciam humor, desempenho, saúde mental.<br><b>Exemplo:</b> cobrança excessiva e humilhação geram ansiedade e depressão.</div>
+        </details>
+        <details><summary>Saúde, não só Produtividade</summary>
+          <div class="box">O psicólogo organizacional promove saúde, não só produtividade.<br><b>Exemplo:</b> treinamentos em comunicação, workshops sobre saúde mental.</div>
+        </details>
+        <details><summary>Atuação Prática</summary>
+          <div class="box advanced">O psicólogo pode atuar em RH, prevenção, seleção, formação.<br><b>Exemplo:</b> dinâmica de grupo para avaliar competências e vínculo da equipe.</div>
+        </details>
+      </div>
+
+      <div id="quiz5" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(244,114,182,.15)">❓</div>
+          <h3>Quiz — 5º Período</h3>
+          <span class="sec-badge" style="background:rgba(244,114,182,.15);color:#f472b6">5º Período</span>
+        </div>
+        <div class="quiz-wrap">
+          <div class="quiz-q">
+            <p>1) O desenvolvimento humano é:</p>
+            <label class="quiz-opt"><input type="radio" name="p5q1" value="1"><label>Contínuo e integrado</label></label>
+            <label class="quiz-opt"><input type="radio" name="p5q1" value="0"><label>Somente na infância</label></label>
+          </div>
+          <div class="quiz-q">
+            <p>2) A psicoterapia é principalmente:</p>
+            <label class="quiz-opt"><input type="radio" name="p5q2" value="1"><label>Relação terapêutica</label></label>
+            <label class="quiz-opt"><input type="radio" name="p5q2" value="0"><label>Somente conversa</label></label>
+          </div>
+          <div class="quiz-q">
+            <p>3) O trabalho pode ser fonte de:</p>
+            <label class="quiz-opt"><input type="radio" name="p5q3" value="1"><label>Identidade e sofrimento</label></label>
+            <label class="quiz-opt"><input type="radio" name="p5q3" value="0"><label>Apenas renda</label></label>
+          </div>
+          <button class="btn-quiz" onclick="resultado5()"><i class="fas fa-check-circle"></i> Ver Resultado</button>
+          <div class="quiz-result" id="res5" style="display:none"></div>
+        </div>
+      </div>
+
+      <!-- ══ 6º PERÍODO ══ -->
+      <div id="clinica2" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(45,212,191,.15)">🧩</div>
+          <h3>Psicologia Clínica II</h3>
+          <span class="sec-badge" style="background:rgba(45,212,191,.15);color:#2dd4bf">6º Período</span>
+        </div>
+        <details open><summary>Entendimento do Caso</summary>
+          <div class="box">Ouvir é preciso, mas entender contexto, história, estrutura familiar e demanda é essencial.<br><br><b>Exemplo:</b> alguém que diz "só ansiedade" pode ter traumas, abandono, cobrança extrema.</div>
+        </details>
+        <details><summary>O Psicólogo não "Resolve Sozinho"</summary>
+          <div class="box">O cliente é protagonista, o psicólogo é um recurso, não salvador.<br><br><b>Exemplo:</b> terapeuta que ajuda paciente a montar plano de ação, mas não decide por ele.</div>
+        </details>
+        <details><summary>Contratransferência e Vínculo</summary>
+          <div class="box">O que o terapeuta sente em relação ao cliente revela algo sobre a relação e o próprio terapeuta.<br><br><b>Exemplo:</b> terapeuta que sente irritação com um paciente pode aprender sobre padrões de autoridade dele.</div>
+        </details>
+        <details><summary>Registro Clínico é Responsabilidade Ética</summary>
+          <div class="box">Anotações não são só burocracia; são registro de risco, histórico e evolução.<br><br><b>Exemplo:</b> anotar ideias de suicídio, mudanças de humor, adesão ao tratamento.</div>
+        </details>
+        <details><summary>Clínica é Contextual e Ética</summary>
+          <div class="box advanced">O psicólogo deve considerar desigualdades, violência, pobreza, racismo, gênero.<br><br><b>Exemplo:</b> atender morador de rua envolve rede social, saúde, possibilidade de encaminhamento.</div>
+        </details>
+      </div>
+
+      <div id="hospitalar" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(45,212,191,.15)">🏥</div>
+          <h3>Psicologia Hospitalar / Psicologia da Saúde</h3>
+          <span class="sec-badge" style="background:rgba(45,212,191,.15);color:#2dd4bf">6º Período</span>
+        </div>
+        <details open><summary>Doença é Biológica + Psicológica + Social</summary>
+          <div class="box">Não é só "corpo errado"; é medo, perda, finanças, família estressada, estigma.<br><br><b>Exemplo:</b> paciente com câncer pode ter medo de morrer, culpa com a família e luta para trabalhar.</div>
+        </details>
+        <details><summary>O Psicólogo Hospitalar Acompanha, não só "Cura"</summary>
+          <div class="box">Ajuda a lidar com dor, incerteza, diagnóstico, medo de procedimento.<br><br><b>Exemplo:</b> preparar criança para cirurgia explicando, jogando, normalizando o medo.</div>
+        </details>
+        <details><summary>Atuação em Equipe Multidisciplinar</summary>
+          <div class="box">O psicólogo convive com médicos, enfermeiros, assistentes sociais, fisioterapeutas.<br><br><b>Exemplo:</b> reunião de equipe para discutir alta segura de um paciente com depressão.</div>
+        </details>
+        <details><summary>O Hospital como Espaço de Desumanização e Resgate</summary>
+          <div class="box">Pode ser frio, rápido, burocrático; o psicólogo humaniza o vínculo.<br><br><b>Exemplo:</b> conversar com visitante esgotado, que não sabe como lidar com o parente internado.</div>
+        </details>
+        <details><summary>Aplicação: Saúde Mental em Diferentes Contextos</summary>
+          <div class="box advanced">Em cada lugar, o tipo de sofrimento muda.<br><br>• Atenção básica (UBS)<br>• Internação<br>• UTI<br>• Oncologia<br><br><b>Exemplo:</b> atendimento em saúde mental em UBS (Unidade Básica de Saúde).</div>
+        </details>
+      </div>
+
+      <div id="infancia" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(45,212,191,.15)">🧸</div>
+          <h3>Psicologia do Desenvolvimento da Infância</h3>
+          <span class="sec-badge" style="background:rgba(45,212,191,.15);color:#2dd4bf">6º Período</span>
+        </div>
+        <details open><summary>Infância é Tempo de Vínculo e Segurança</summary>
+          <div class="box">Primeiros vínculos moldam confiança, autoimagem e maneira de lidar com o mundo.<br><br><b>Exemplo:</b> criança que sabe que pode chorar e ser acolhida tende mais a confiar em adultos.</div>
+        </details>
+        <details><summary>Brincar é Linguagem da Criança</summary>
+          <div class="box">Pelo brincar ela expressa medo, desejo, conflito, fantasia.<br><br><b>Exemplo:</b> desenho repetido de casa quebrada pode indicar conflito familiar.</div>
+        </details>
+        <details><summary>Cada Fase da Infância tem Tarefas</summary>
+          <div class="box">Aprender a confiar, a explorar, a lidar com regras, a ter amigos.<br><br><b>Exemplo:</b> criança que teme ir ao colégio pela primeira vez está lidando com separação.</div>
+        </details>
+        <details><summary>Contexto Social e Familiar Transforma a Infância</summary>
+          <div class="box">Violência, pobreza, ausência de cuidados, desigualdade de gênero marcam desde cedo.<br><br><b>Exemplo:</b> criança em periferia com medo de sair na rua pode desenvolver ansiedade precoce.</div>
+        </details>
+        <details><summary>Aplicação Clínica</summary>
+          <div class="box advanced">O psicólogo pode atuar em contexto escolar, abrigos, projetos de acolhimento, saúde infantil.<br><br><b>Exemplo:</b> grupo de acolhida para crianças expostas à violência.</div>
+        </details>
+      </div>
+
+      <div id="trabalho2" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(45,212,191,.15)">🏢</div>
+          <h3>Psicologia do Trabalho / Organizacional II</h3>
+          <span class="sec-badge" style="background:rgba(45,212,191,.15);color:#2dd4bf">6º Período</span>
+        </div>
+        <details open><summary>Clima Organizacional Afeta Saúde Mental</summary>
+          <div class="box">Ambiente de confiança, respeito e informação reduz ansiedade; o oposto aumenta.<br><br><b>Exemplo:</b> empresa que humilha funcionário em público gera estresse e medo.</div>
+        </details>
+        <details><summary>O Psicólogo Trabalha com Processos, não só Pessoas</summary>
+          <div class="box">Avalia rotinas, metas, regras, hierarquia, não só o "problema" de um colaborador.<br><br><b>Exemplo:</b> grupo que se sobrecarrega porque o chefe não sabe distribuir tarefas.</div>
+        </details>
+        <details><summary>Seleção e Admissão como Práticas Psicológicas</summary>
+          <div class="box">Entrevista, dinâmicas, testes ajudam a observar competências, mas também podem discriminar.<br><br><b>Exemplo:</b> uso de testes para excluir candidato por motivos não justificados.</div>
+        </details>
+        <details><summary>Prevenção de Assédio Moral e Burnout</summary>
+          <div class="box">Acolher relatos, propor ações, treinar líderes, criar linhas de escuta.<br><br><b>Exemplo:</b> grupo de escuta para funcionários que sentem que estão "explodindo" de trabalho.</div>
+        </details>
+        <details><summary>Aplicação: RH, Consultoria, Saúde Ocupacional</summary>
+          <div class="box advanced">O psicólogo atua em empresas, instituições, órgãos públicos, ONGs.<br><br><b>Exemplo:</b> programa de saúde mental no trabalho com palestras e grupos de apoio.</div>
+        </details>
+      </div>
+
+      <div id="estagio2" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(45,212,191,.15)">📝</div>
+          <h3>Estágio Supervisionado II</h3>
+          <span class="sec-badge" style="background:rgba(45,212,191,.15);color:#2dd4bf">6º Período</span>
+        </div>
+        <details open><summary>Você Começa a se Sentir mais "Psicólogo"</summary>
+          <div class="box">Mesmo com supervisão, você assume responsabilidade maior pelos casos.<br><br><b>Exemplo:</b> conduzir sessões individuais e registrar com mais autonomia.</div>
+        </details>
+        <details><summary>Reflexão Supervisionada como Ferramenta de Crescimento</summary>
+          <div class="box">Questionar o que você fez, o que deu errado, o que funcionou.<br><br><b>Exemplo:</b> discutir por que você se sentiu "derrotado" diante de um paciente que não muda.</div>
+        </details>
+        <details><summary>Fronteira Ética e Prática</summary>
+          <div class="box">Abrir carteira, escrever laudos, encaminhar, cuidar de confidencialidade.<br><br><b>Exemplo:</b> saber quando encaminhar para psiquiatra, quando manter acompanhamento.</div>
+        </details>
+        <details><summary>Você Vê o Serviço como um Todo</summary>
+          <div class="box">Fluxo, regras, limites, redes de apoio, burocracia, falhas e potência.<br><br><b>Exemplo:</b> clínica que não tem vaga para longo prazo, mas faz grupos de acolhimento.</div>
+        </details>
+        <details><summary>Estágio é Ensaio para sua Futura Prática</summary>
+          <div class="box advanced">Você testa preferências: clínica, escolar, organizacional, comunitária, hospitalar.<br><br><b>Exemplo:</b> você percebe que gosta mais de trabalho em grupo do que de atendimento individual.</div>
+        </details>
+      </div>
+
+      <div id="quiz6" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(45,212,191,.15)">❓</div>
+          <h3>Quiz — 6º Período</h3>
+          <span class="sec-badge" style="background:rgba(45,212,191,.15);color:#2dd4bf">6º Período</span>
+        </div>
+        <div class="quiz-wrap">
+          <div class="quiz-q">
+            <p>1) Na Psicologia Hospitalar, o psicólogo:</p>
+            <label class="quiz-opt"><input type="radio" name="p6q1" value="1"><label>Acompanha o paciente lidando com dor, medo e incerteza</label></label>
+            <label class="quiz-opt"><input type="radio" name="p6q1" value="0"><label>Apenas prescreve medicamentos</label></label>
+          </div>
+          <div class="quiz-q">
+            <p>2) O brincar na infância é:</p>
+            <label class="quiz-opt"><input type="radio" name="p6q2" value="1"><label>A linguagem da criança para expressar conflitos e desejos</label></label>
+            <label class="quiz-opt"><input type="radio" name="p6q2" value="0"><label>Apenas entretenimento sem valor clínico</label></label>
+          </div>
+          <div class="quiz-q">
+            <p>3) A contratransferência na clínica refere-se a:</p>
+            <label class="quiz-opt"><input type="radio" name="p6q3" value="1"><label>O que o terapeuta sente em relação ao cliente</label></label>
+            <label class="quiz-opt"><input type="radio" name="p6q3" value="0"><label>A técnica de hipnose clínica</label></label>
+          </div>
+          <button class="btn-quiz" onclick="resultado6()"><i class="fas fa-check-circle"></i> Ver Resultado</button>
+          <div class="quiz-result" id="res6" style="display:none"></div>
+        </div>
+      </div>
+
+      <!-- ══ 7º PERÍODO ══ -->
+      <div id="psicoterapia" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(245,158,11,.15)">🎯</div>
+          <h3>Teorias e Técnicas Psicoterápicas</h3>
+          <span class="sec-badge" style="background:rgba(245,158,11,.15);color:#f59e0b">7º Período</span>
+        </div>
+        <details open><summary>Cada Modelo Vê o Sofrimento de um Jeito</summary>
+          <div class="box">Psicanálise, cognitivo-comportamental, humanista, sistêmico… cada um tem lógica própria.<br><br><b>Exemplo:</b> cognitivo-comportamental foca em pensamento e comportamento; humanismo foca em vínculo e autoaceitação.</div>
+        </details>
+        <details><summary>Técnica Sempre Acompanha Relação Terapêutica</summary>
+          <div class="box">Teoria não vale nada se não houver confiança e presença.<br><br><b>Exemplo:</b> um paciente só se abre depois de várias sessões em que o psicólogo simplesmente escutou sem julgar.</div>
+        </details>
+        <details><summary>O Papel do Psicólogo é Criar Espaço Seguro</summary>
+          <div class="box">Para o paciente experimentar novas formas de pensar e se relacionar.<br><br><b>Exemplo:</b> alguém que só reage gritando aprende a pausar quando o terapeuta modela calma.</div>
+        </details>
+        <details><summary>Você Começa a Testar um Pouco de Cada Modelo</summary>
+          <div class="box">Para descobrir que linha te faz mais sentido (clínica individual, grupo, família, etc.).<br><br><b>Exemplo:</b> experiência em grupo de apoio mostra que você gosta de grupos mais do que de atendimento individual.</div>
+        </details>
+        <details><summary>Aplicação: Atendimento Estruturado</summary>
+          <div class="box advanced">Com protocolo, registro, objetivos de intervenção, encaminhamentos e supervisão.</div>
+        </details>
+      </div>
+
+      <div id="psicopatologia2" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(245,158,11,.15)">🔍</div>
+          <h3>Psicopatologia II</h3>
+          <span class="sec-badge" style="background:rgba(245,158,11,.15);color:#f59e0b">7º Período</span>
+        </div>
+        <details open><summary>O Mesmo Transtorno Aparece de Jeitos Distintos</summary>
+          <div class="box">Depressão em adolescentes, adultos e idosos não é igual; contexto muda tudo.<br><br><b>Exemplo:</b> jovem pode se isolar no quarto; idoso, parar de cuidar de si e se queixar de "doença sem cura".</div>
+        </details>
+        <details><summary>Comorbidade é a Regra, não a Exceção</summary>
+          <div class="box">Ansiedade + depressão, ansiedade + uso de álcool, transtorno de personalidade + traumas, etc.<br><br><b>Exemplo:</b> alguém com ansiedade social usa álcool para "ir soltando" em festa.</div>
+        </details>
+        <details><summary>Diagnóstico é Ferramenta de Orientação, não Rótulo</summary>
+          <div class="box">Serve para organizar ajuda, encaminhar e justificar recursos, mas não define a pessoa.<br><br><b>Exemplo:</b> diagnosticar depressão grave ajuda a justificar psiquiatra, terapia e apoio familiar.</div>
+        </details>
+        <details><summary>O Contexto Social e Histórico Explica Parte do Sintoma</summary>
+          <div class="box">Pobreza, violência, racismo, gênero, imigração, luto prolongado influenciam sintomas.<br><br><b>Exemplo:</b> mulher sofre por violência doméstica constante, mas o sintoma principal é "ansiedade".</div>
+        </details>
+        <details><summary>Aplicação: Ações Concretas Diante de Crises</summary>
+          <div class="box advanced">Saber o que fazer antes, durante e depois de um quadro de crise: psicoterapia, encaminhamento, rede de apoio.</div>
+        </details>
+      </div>
+
+      <div id="orgtrabalho2" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(245,158,11,.15)">🏗️</div>
+          <h3>Psicologia Organizacional / do Trabalho II</h3>
+          <span class="sec-badge" style="background:rgba(245,158,11,.15);color:#f59e0b">7º Período</span>
+        </div>
+        <details open><summary>O Psicólogo Olha Processos, não só Pessoas</summary>
+          <div class="box">Estrutura, metas, rotinas, hierarquia, não só o "colaborador difícil".<br><br><b>Exemplo:</b> equipe estressada porque prazo é impossível, não porque são "fracos".</div>
+        </details>
+        <details><summary>Clima e Cultura Moldam Saúde Mental</summary>
+          <div class="box">Empresas que valorizam diálogo, feedback e cuidado reduzem ansiedade e burnout.<br><br><b>Exemplo:</b> líder que escuta, não só cobra, muda o humor do setor inteiro.</div>
+        </details>
+        <details><summary>Seleção, Treinamento e Avaliação são Práticas Psicológicas</summary>
+          <div class="box">Envolve testes, entrevistas, grupos, dinâmicas.<br><br><b>Exemplo:</b> usar método ético e transparente para não reforçar preconceito.</div>
+        </details>
+        <details><summary>O Psicólogo Pode Prevenir Assédio, Violência e Estresse</summary>
+          <div class="box">Medindo clima, ouvindo colaboradores, oferecendo linhas de escuta.<br><br><b>Exemplo:</b> campanha de saúde mental no trabalho com palestras e grupos de apoio.</div>
+        </details>
+        <details><summary>Aplicação: RH, Consultoria, Gestão de Pessoas</summary>
+          <div class="box advanced">Atuação em empresas, órgãos públicos, ONGs, cooperativas.</div>
+        </details>
+      </div>
+
+      <div id="comunitaria" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(245,158,11,.15)">🤲</div>
+          <h3>Psicologia Comunitária / Ações Comunitárias</h3>
+          <span class="sec-badge" style="background:rgba(245,158,11,.15);color:#f59e0b">7º Período</span>
+        </div>
+        <details open><summary>O Outro é Coletivo, não só Indivíduo</summary>
+          <div class="box">Amigos, bairro, escola, igreja, ONG, movimento social.<br><br><b>Exemplo:</b> um grupo de mulheres discutindo violência doméstica pode mudar a forma como a comunidade vê a questão.</div>
+        </details>
+        <details><summary>Grupos Podem Reproduzir ou Desafiar Padrões Sociais</summary>
+          <div class="box">Podem reforçar machismo, racismo, preconceito; ou construir igualdade, cooperação.<br><br><b>Exemplo:</b> grupo de adolescentes que cria um projeto de prevenção de uso de drogas na escola.</div>
+        </details>
+        <details><summary>O Psicólogo Comunitário não "Salva", mas Facilita</summary>
+          <div class="box">Ajuda a população a se organizar, planejar ações e se articular com a rede.<br><br><b>Exemplo:</b> mediador de grupo de moradores que discute segurança no bairro.</div>
+        </details>
+        <details><summary>Práticas Comunitárias Envolvem Projetos e Extensão</summary>
+          <div class="box">Campanhas de saúde mental, oficinas, grupos de apoio, articulação com posto de saúde, escola, prefeitura.<br><br><b>Exemplo:</b> projeto de "rodas de conversa" sobre ansiedade e estudo em escola pública.</div>
+        </details>
+        <details><summary>Aplicação: UBS, Movimentos Sociais, ONGs, Escolas</summary>
+          <div class="box advanced">O psicólogo pode atuar em espaços informais e formais de participação popular: conselhos comunitários, projetos sociais, extensão universitária.</div>
+        </details>
+      </div>
+
+      <div id="estagio3" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(245,158,11,.15)">📌</div>
+          <h3>Estágio Supervisionado III</h3>
+          <span class="sec-badge" style="background:rgba(245,158,11,.15);color:#f59e0b">7º Período</span>
+        </div>
+        <details open><summary>Você Começa a se Ver mais como Profissional</summary>
+          <div class="box">Não só aluno, mas quem faz contrato, registro, fechamento de casos em alguns serviços.<br><br><b>Exemplo:</b> abrir um prontuário, escrever relatório, encaminhar para outro recurso.</div>
+        </details>
+        <details><summary>O Estágio é Espaço de Erros com Correção</summary>
+          <div class="box">Você vai se sentir inseguro, mas a supervisão existe justamente para isso.<br><br><b>Exemplo:</b> achar que "não aguentou" um caso, e depois discutir o que poderia ter sido feito diferente.</div>
+        </details>
+        <details><summary>Você Pratica Atendimento Individual e/ou Grupos</summary>
+          <div class="box">Dependendo do serviço, você entra em grupo de apoio, oficinas, acolhida em grupo.<br><br><b>Exemplo:</b> facilitar um grupo de adolescentes que usam álcool, discutindo riscos e alternativas.</div>
+        </details>
+        <details><summary>O Estágio Mostra Limites Reais da Rede</summary>
+          <div class="box">Falta de vaga, sobrecarga, falta de recursos, "não sei para onde encaminhar quem está em crise".<br><br><b>Exemplo:</b> você percebe o que a rede oferece de fato, não só o que a teoria fala.</div>
+        </details>
+        <details><summary>Aplicação: Ensaiar sua Futura Área de Atuação</summary>
+          <div class="box advanced">Você testa se gosta mais de clínica, escolar, organizacional, comunitária, saúde, judicial.<br><br>Este é o momento de descobrir sua identidade profissional.</div>
+        </details>
+      </div>
+
+      <div id="quiz7" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(245,158,11,.15)">❓</div>
+          <h3>Quiz — 7º Período</h3>
+          <span class="sec-badge" style="background:rgba(245,158,11,.15);color:#f59e0b">7º Período</span>
+        </div>
+        <div class="quiz-wrap">
+          <div class="quiz-q">
+            <p>1) Na psicoterapia, a técnica:</p>
+            <label class="quiz-opt"><input type="radio" name="p7q1" value="1"><label>Sempre deve ser acompanhada de relação terapêutica de confiança</label></label>
+            <label class="quiz-opt"><input type="radio" name="p7q1" value="0"><label>Funciona independentemente do vínculo com o paciente</label></label>
+          </div>
+          <div class="quiz-q">
+            <p>2) Na Psicopatologia II, comorbidade significa:</p>
+            <label class="quiz-opt"><input type="radio" name="p7q2" value="1"><label>A presença simultânea de dois ou mais transtornos</label></label>
+            <label class="quiz-opt"><input type="radio" name="p7q2" value="0"><label>Um transtorno muito grave e raro</label></label>
+          </div>
+          <div class="quiz-q">
+            <p>3) O psicólogo comunitário atua principalmente:</p>
+            <label class="quiz-opt"><input type="radio" name="p7q3" value="1"><label>Facilitando a organização coletiva e articulação com a rede</label></label>
+            <label class="quiz-opt"><input type="radio" name="p7q3" value="0"><label>Apenas em consultórios particulares</label></label>
+          </div>
+          <button class="btn-quiz" onclick="resultado7()"><i class="fas fa-check-circle"></i> Ver Resultado</button>
+          <div class="quiz-result" id="res7" style="display:none"></div>
+        </div>
+      </div>
+
+      <!-- ══ 8º PERÍODO ══ -->
+      <div id="clinica3" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(248,113,113,.15)">🧠</div>
+          <h3>Psicologia Clínica III — Intervenção Avançada</h3>
+          <span class="sec-badge" style="background:rgba(248,113,113,.15);color:#f87171">8º Período</span>
+        </div>
+        <details open><summary>Montar Projeto Terapêutico, não só Escutar</summary>
+          <div class="box">Definir objetivos, metas, duração aproximada, tipo de intervenção.<br><br><b>Exemplo:</b> planejar 10 sessões para trabalhar baixa autoestima, com rodas de escuta e tarefas de casa.</div>
+        </details>
+        <details><summary>Trabalhar Ciclos de Vida e Projetos de Longo Prazo</summary>
+          <div class="box">Luto, separação, transição de carreira, mudanças de identidade.<br><br><b>Exemplo:</b> adulto que perdeu o emprego precisa reorganizar autoestima e futuro profissional.</div>
+        </details>
+        <details><summary>Supervisão Mais Crítica e Menos "Segurança Total"</summary>
+          <div class="box">Ela vai apontar seus pontos cegos, contratos mal formulados, vínculos confusos.<br><br><b>Exemplo:</b> discutir por que você evita falar de dinheiro, religião ou gênero com determinado paciente.</div>
+        </details>
+        <details><summary>Maior Responsabilidade Ética</summary>
+          <div class="box">Quebrar sigilo só em situações críticas, cuidar de projeção, não se tornar amigo íntimo do paciente.<br><br><b>Exemplo:</b> lidar com um paciente que quer te chamar para sair ou te achar "salvador".</div>
+        </details>
+        <details><summary>Aplicação: Atuar sem Ter Tudo "Dominado"</summary>
+          <div class="box advanced">No início da profissão você vai continuar aprendendo; o importante é segurança mínima e supervisão contínua.</div>
+        </details>
+      </div>
+
+      <div id="saudemental" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(248,113,113,.15)">🏥</div>
+          <h3>Psicologia da Saúde e Saúde Mental</h3>
+          <span class="sec-badge" style="background:rgba(248,113,113,.15);color:#f87171">8º Período</span>
+        </div>
+        <details open><summary>Saúde Mental é Parte do Sistema de Saúde</summary>
+          <div class="box">Criança com transtorno alimentar, gestante com depressão, idoso com ansiedade — todos precisam da rede.<br><br><b>Exemplo:</b> PACS atendendo paciente com depressão e já encaminhando para psicólogo e psiquiatra.</div>
+        </details>
+        <details><summary>O Psicólogo em Saúde Trabalha em Rede</summary>
+          <div class="box">Médico, enfermeiro, assistente social, agente comunitário, profissional de educação física — todos se comunicam.<br><br><b>Exemplo:</b> decisão conjunta de evitar internação psiquiátrica e reforçar acolhimento ambulatorial.</div>
+        </details>
+        <details><summary>Atenção Básica é o Primeiro Portão de Entrada</summary>
+          <div class="box">Lá que muitos casos se identificam e se articulam.<br><br><b>Exemplo:</b> UBS com equipe de saúde mental (PSF, NASF, CAPS) cuidando de várias famílias.</div>
+        </details>
+        <details><summary>Políticas de Saúde Mental Mudam a Forma de Cuidar</summary>
+          <div class="box">CAPS, substituição de manicômios, foco em vínculo, laço social, mínimo uso de internação.<br><br><b>Exemplo:</b> paciente com psicose que é acompanhado em CAPS em vez de só "internar".</div>
+        </details>
+        <details><summary>Aplicação: UBS, CAPS, UPAs, Saúde Mental Comunitária</summary>
+          <div class="box advanced">Ali você vai praticar saúde mental em grande escala, com pouco recurso, mas muito impacto.</div>
+        </details>
+      </div>
+
+      <div id="juridica" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(248,113,113,.15)">⚖️</div>
+          <h3>Psicologia Jurídica / Psicologia Forense</h3>
+          <span class="sec-badge" style="background:rgba(248,113,113,.15);color:#f87171">8º Período</span>
+        </div>
+        <details open><summary>O Psicólogo no Campo Jurídico não Julga, Avalia</summary>
+          <div class="box">Entende a história, o contexto, a responsabilidade emocional, sem assumir papel de juiz.<br><br><b>Exemplo:</b> perito que avalia risco de reincidência, mas não define "quantos anos de pena".</div>
+        </details>
+        <details><summary>Você Entra em Lugares de Alto Conflito</summary>
+          <div class="box">Delegacias, fóruns, juizados, penitenciárias, centros de medida socioeducativa.<br><br><b>Exemplo:</b> atender adolescente em medida socioeducativa e entender que ele é adolescente e também infrator.</div>
+        </details>
+        <details><summary>Foco em Violência, Gênero, Racismo, Infância e Juventude</summary>
+          <div class="box">Muitos casos envolvem violência doméstica, sexual, negligência, abuso, genocídio de grupos vulneráveis.<br><br><b>Exemplo:</b> laudo para vaga de proteção a mulher vitimada que precisa de medidas urgentes.</div>
+        </details>
+        <details><summary>O Psicólogo Pode Auxiliar Decisões que Mudam Vidas</summary>
+          <div class="box">Acompanhar processos de guarda, adoção, tutela, medida socioeducativa.<br><br><b>Exemplo:</b> participar de equipe que decide se um adolescente vai para medida socioeducativa ou para projeto comunitário.</div>
+        </details>
+        <details><summary>Aplicação: Juizados, Conselhos Tutelares, Direitos Humanos</summary>
+          <div class="box advanced">Você toca em poder, justiça e responsabilidade social de forma bem direta: instituições de justiça, juizados de violência, projetos de direitos humanos.</div>
+        </details>
+      </div>
+
+      <div id="crise" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(248,113,113,.15)">🚨</div>
+          <h3>Intervenções em Crise / Emergências</h3>
+          <span class="sec-badge" style="background:rgba(248,113,113,.15);color:#f87171">8º Período</span>
+        </div>
+        <details open><summary>Em Crise o Cérebro não Está em "Modo Racional"</summary>
+          <div class="box">Pessoa em choque reage com paralisia, choro, explosão, inconformismo.<br><br><b>Exemplo:</b> vítima de acidente que não consegue falar, só chora e se sente culpada.</div>
+        </details>
+        <details><summary>O Psicólogo Faz Acolhimento Rápido + Estabilização</summary>
+          <div class="box">Não é terapia longa; é segurança, vínculo, orientação para rede e cuidados básicos.<br><br><b>Exemplo:</b> chegar em grupo de alunos após tentativa de suicídio de colega para acalmar e orientar.</div>
+        </details>
+        <details><summary>Intervenção em Crise é Coletiva e Rápida</summary>
+          <div class="box">Muitas vezes você trabalha com grupos de familiares, testemunhas, profissionais, não só com a vítima.<br><br><b>Exemplo:</b> equipe multidisciplinar após incidente grave em escola pública.</div>
+        </details>
+        <details><summary>Você Aprende a Lidar com Luto, Violência, Suicídio</summary>
+          <div class="box">Sem romantizar, sem banalizar, mas com presença e cuidado ético.<br><br><b>Exemplo:</b> acompanhar família que perdeu alguém por suicídio e evitar julgamentos.</div>
+        </details>
+        <details><summary>Aplicação: CAPS, Hospitais, UBS, Escolas, Desastres</summary>
+          <div class="box advanced">O psicólogo em crise ajuda a suportar o imprevisto, reorganizar a vida em meio ao caos: CAPS, hospitais de urgência, UBS, escolas, polícia, bombeiro, desastres naturais.</div>
+        </details>
+      </div>
+
+      <div id="estagio4" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(248,113,113,.15)">🎓</div>
+          <h3>Estágio Supervisionado IV</h3>
+          <span class="sec-badge" style="background:rgba(248,113,113,.15);color:#f87171">8º Período</span>
+        </div>
+        <details open><summary>O Estágio Agora é Ensaio Mais Próximo da Prática Real</summary>
+          <div class="box">Você pode ter quantidade maior de atendimentos, comparecer a reuniões como parte da equipe.<br><br><b>Exemplo:</b> atender 4 a 6 pessoas por semana e participar de reunião de equipe no CAPS ou UBS.</div>
+        </details>
+        <details><summary>Você Começa a Dialogar com Outros Profissionais como Igual</summary>
+          <div class="box">Ainda em formação, mas já é reconhecido como psicólogo em treinamento.<br><br><b>Exemplo:</b> discutir com médico sobre como lidar com paciente depressivo e com ideia de morte.</div>
+        </details>
+        <details><summary>O Foco Passa a ser Organização da Própria Prática</summary>
+          <div class="box">Como você agenda, registra, segue, encerra e cuida de si.<br><br><b>Exemplo:</b> montar sua forma de escrever laudo, relatório, ficha de acompanhamento.</div>
+        </details>
+        <details><summary>Você Testa seu Estilo Clínico ou Social</summary>
+          <div class="box">Descobre se gosta mais de trabalho em grupo, individual, comunitário, em hospital, em escola, em empresa.<br><br><b>Exemplo:</b> percebe que gosta mais de grupo com adolescente do que de atendimento individual adultos.</div>
+        </details>
+        <details><summary>Aplicação: Preparar-se para TCC e Primeiro Emprego</summary>
+          <div class="box advanced">Escolher tema de pesquisa a partir da prática; alinhar carreira e vocação profissional.</div>
+        </details>
+      </div>
+
+      <div id="quiz8" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(248,113,113,.15)">❓</div>
+          <h3>Quiz — 8º Período</h3>
+          <span class="sec-badge" style="background:rgba(248,113,113,.15);color:#f87171">8º Período</span>
+        </div>
+        <div class="quiz-wrap">
+          <div class="quiz-q">
+            <p>1) Na Psicologia Jurídica, o papel do psicólogo é:</p>
+            <label class="quiz-opt"><input type="radio" name="p8q1" value="1"><label>Avaliar contexto e história, sem assumir papel de juiz</label></label>
+            <label class="quiz-opt"><input type="radio" name="p8q1" value="0"><label>Definir a pena do réu</label></label>
+          </div>
+          <div class="quiz-q">
+            <p>2) Em intervenção em crise, o psicólogo prioriza:</p>
+            <label class="quiz-opt"><input type="radio" name="p8q2" value="1"><label>Acolhimento rápido, estabilização e orientação para a rede</label></label>
+            <label class="quiz-opt"><input type="radio" name="p8q2" value="0"><label>Iniciar terapia de longo prazo imediatamente</label></label>
+          </div>
+          <div class="quiz-q">
+            <p>3) O CAPS é um exemplo de:</p>
+            <label class="quiz-opt"><input type="radio" name="p8q3" value="1"><label>Serviço de saúde mental comunitário que substitui a internação</label></label>
+            <label class="quiz-opt"><input type="radio" name="p8q3" value="0"><label>Hospital psiquiátrico tradicional</label></label>
+          </div>
+          <button class="btn-quiz" onclick="resultado8()"><i class="fas fa-check-circle"></i> Ver Resultado</button>
+          <div class="quiz-result" id="res8" style="display:none"></div>
+        </div>
+      </div>
+
+      <!-- ══ 9º PERÍODO ══ -->
+      <div id="clinica4" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(163,230,53,.15)">🔮</div>
+          <h3>Psicologia Clínica IV — Casos Complexos</h3>
+          <span class="sec-badge" style="background:rgba(163,230,53,.15);color:#a3e635">9º Período</span>
+        </div>
+        <details open><summary>Você Começa a Lidar com "Casos Difíceis"</summary>
+          <div class="box">Pacientes com histórico de violência, abandono, recaídas, uso de substâncias, repetição de padrões.<br><br><b>Exemplo:</b> adulto que sempre escolhe parceiros abusivos e se sente "não merecedor de carinho".</div>
+        </details>
+        <details><summary>O Psicólogo Olha Além do Sintoma</summary>
+          <div class="box">Investiga família, escola, trabalho, economia, raça, gênero, história de vida, não só o diagnóstico.<br><br><b>Exemplo:</b> cliente com ansiedade que mora em periferia com violência diária.</div>
+        </details>
+        <details><summary>Você Aprende a não Carregar o Peso Sozinho</summary>
+          <div class="box">Não é responsabilidade só sua "salvar" a pessoa; limites, encaminhamentos, rede de apoio são essenciais.<br><br><b>Exemplo:</b> indicar psiquiatra, grupo de apoio, centro comunitário, família, serviço social.</div>
+        </details>
+        <details><summary>A Clínica se Torna mais Relacional e Contextual</summary>
+          <div class="box">Você reflete mais sobre como a própria forma de atender está marcada por sua história, classe, gênero, formação.<br><br><b>Exemplo:</b> percebe que tem medo de confrontar chefes agressivos e isso aparece em sessão.</div>
+        </details>
+        <details><summary>Aplicação: Ensaio Geral para a Vida Profissional</summary>
+          <div class="box advanced">O 9º é quase um "ensaio geral" para a vida profissional: clínicas, consultórios, SUS, ONGs.</div>
+        </details>
+      </div>
+
+      <div id="psicoterapia2" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(163,230,53,.15)">🧩</div>
+          <h3>Tópicos Avançados em Psicoterapia</h3>
+          <span class="sec-badge" style="background:rgba(163,230,53,.15);color:#a3e635">9º Período</span>
+        </div>
+        <details open><summary>Você Começa a Costurar Vários Modelos</summary>
+          <div class="box">Combina insights de psicanálise, cognitivo-comportamental, humanista, sistêmico, dependendo do caso.<br><br><b>Exemplo:</b> usa escuta humanista em vínculo, mas ferramentas cognitivas para organizar metas.</div>
+        </details>
+        <details><summary>O Foco Muda para "O que Funciona com Essa Pessoa"</summary>
+          <div class="box">Pragmatismo e flexibilidade vêm à frente do rótulo teórico.<br><br><b>Exemplo:</b> com adolescente, você mistura grupo, escuta individual e mediação familiar.</div>
+        </details>
+        <details><summary>Reflexão sobre Ética, Limite e Identidade Profissional</summary>
+          <div class="box">Pensa em como será seu atendimento daqui a 5 anos: em que lugar, com que público, com que horário.<br><br><b>Exemplo:</b> discutir se prefere clínica privada, SUS, escola, organizacional.</div>
+        </details>
+        <details><summary>Aula Vira mais Debate de Casos Reais</summary>
+          <div class="box">Você traz dilemas de estágio, supervisão, crise, encaminhamento e discute em grupo.<br><br><b>Exemplo:</b> "como lidar com um paciente que não quer encerrar terapia, mas você precisa se formar?".</div>
+        </details>
+        <details><summary>Aplicação: Formar um "Núcleo de Prática"</summary>
+          <div class="box advanced">Um jeito pessoal de atender que seja alinhado com sua ética, sensibilidade e possibilidades.</div>
+        </details>
+      </div>
+
+      <div id="estagio5" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(163,230,53,.15)">🏆</div>
+          <h3>Estágio Supervisionado V — Internato</h3>
+          <span class="sec-badge" style="background:rgba(163,230,53,.15);color:#a3e635">9º Período</span>
+        </div>
+        <details open><summary>Você Assume mais Carteira, mais Responsabilidade</summary>
+          <div class="box">Terapia mais longa, grupos mais complexos, participação em tomada de decisão da equipe.<br><br><b>Exemplo:</b> você participa de reunião de caso de alguém com risco de suicídio e ajuda a definir plano de cuidado.</div>
+        </details>
+        <details><summary>O Estágio Vira Ensaio de Mercado de Trabalho</summary>
+          <div class="box">Horário, demanda, desgaste, rotina, contato com chefia, com rede, com paciente.<br><br><b>Exemplo:</b> você percebe se topa fazer 8h seguidas ou prefere regime mais leve.</div>
+        </details>
+        <details><summary>Você Começa a Sair do "Filtro de Aluno"</summary>
+          <div class="box">Não precisa disfarçar tanto o que sente; pode falar de dificuldade, cansaço, impotência.<br><br><b>Exemplo:</b> chorar depois de um caso pesado, e discutir isso na supervisão como parte do processo.</div>
+        </details>
+        <details><summary>O Estágio é Momento de Decisão de Área</summary>
+          <div class="box">Você percebe se clínica é o que gosta, se prefere escola, organizacional, jurídica, saúde, comunitária, infância, adolescência.<br><br><b>Exemplo:</b> perceber que adora grupo com adolescentes, mas não suporta atendimento individual adulto estressado.</div>
+        </details>
+        <details><summary>Aplicação: Ponte entre Universidade e Carreira</summary>
+          <div class="box advanced">Muitas vezes esse estágio se transforma em primeiro emprego, ou em carta de apresentação, portfólio de casos.</div>
+        </details>
+      </div>
+
+      <div id="etica2" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(163,230,53,.15)">📜</div>
+          <h3>Ética e Legislação Profissional</h3>
+          <span class="sec-badge" style="background:rgba(163,230,53,.15);color:#a3e635">9º Período</span>
+        </div>
+        <details open><summary>O que é Proibido, Recomendado e Ilegal</summary>
+          <div class="box">Ato próprio de psicólogo, quem pode fazer entrevista, parecer, laudo, teste.<br><br><b>Exemplo:</b> só psicólogo registrado no CRP aplica teste psicológico formal.</div>
+        </details>
+        <details><summary>O Sigilo é Central, mas não Absoluto</summary>
+          <div class="box">Há situações em que é obrigatório quebrar (risco de morte, violência, abuso de vulnerável).<br><br><b>Exemplo:</b> suspeita de abuso sexual de criança exigindo notificação compulsória.</div>
+        </details>
+        <details><summary>Limites de Práticas "Populares"</summary>
+          <div class="box">Horóscopo, leitura de mente, "descobrir o passado" não são parte da psicologia ética.<br><br><b>Exemplo:</b> diferenciar coaching bem feito de "psicologia light" sem respaldo científico.</div>
+        </details>
+        <details><summary>Casos Reais de Processo Ético e Judicial</summary>
+          <div class="box">O que levou psicólogo a ser punido, denunciado, processado.<br><br><b>Exemplo:</b> caso de psicólogo que divulgou parte de sessão em rede social.</div>
+        </details>
+        <details><summary>Aplicação: Você Vai Usar Isso o Resto da Vida</summary>
+          <div class="box advanced">Toda vez que você assinar laudo, emitir parecer, participar de processo, você estará lembrando desses tópicos.</div>
+        </details>
+      </div>
+
+      <div id="pesquisa2" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(163,230,53,.15)">🔬</div>
+          <h3>Iniciação à Pesquisa / TCC I</h3>
+          <span class="sec-badge" style="background:rgba(163,230,53,.15);color:#a3e635">9º Período</span>
+        </div>
+        <details open><summary>Pesquisa é Prática Cotidiana do Psicólogo</summary>
+          <div class="box">O que você observa em estágio pode ser objeto de estudo, não só experiência isolada.<br><br><b>Exemplo:</b> perceber um padrão em atendimentos de adolescentes e transformar isso em tema de pesquisa.</div>
+        </details>
+        <details><summary>Você Começa a Definir o Tema do TCC</summary>
+          <div class="box">Clínica, grupo, escola, organização, comunidade, infância, adolescência, saúde, jurídica, etc.<br><br><b>Exemplo:</b> "A influência do grupo de pares na autoimagem de adolescentes de periferia".</div>
+        </details>
+        <details><summary>Foco em Metodologia, Coleta e Análise</summary>
+          <div class="box">Entender como se faz entrevista, formulário, análise de conteúdo, estatística básica, revisão de literatura.<br><br><b>Exemplo:</b> montar entrevista semidirigida, aplicar em grupo, organizar categorias.</div>
+        </details>
+        <details><summary>Pesquisa é Reflexão Teórica e Prática</summary>
+          <div class="box">Você precisa juntar o que aprendeu em teoria com o que viu na prática.<br><br><b>Exemplo:</b> relacionar teoria de desenvolvimento humano com casos reais de atendimento.</div>
+        </details>
+        <details><summary>Aplicação: TCC como Porta de Entrada na Carreira</summary>
+          <div class="box advanced">Boa monografia pode abrir espaço para extensão, pós-graduação, eventos científicos, até publicação.</div>
+        </details>
+      </div>
+
+      <div id="quiz9" class="section" style="display:none">
+        <div class="sec-header">
+          <div class="sec-icon" style="background:rgba(163,230,53,.15)">❓</div>
+          <h3>Quiz — 9º Período</h3>
+          <span class="sec-badge" style="background:rgba(163,230,53,.15);color:#a3e635">9º Período</span>
+        </div>
+        <div class="quiz-wrap">
+          <div class="quiz-q">
+            <p>1) Na Clínica IV, ao lidar com casos complexos, o psicólogo deve:</p>
+            <label class="quiz-opt"><input type="radio" name="p9q1" value="1"><label>Olhar além do sintoma, considerando contexto social, família e história de vida</label></label>
+            <label class="quiz-opt"><input type="radio" name="p9q1" value="0"><label>Focar apenas no diagnóstico do DSM-5</label></label>
+          </div>
+          <div class="quiz-q">
+            <p>2) O sigilo profissional do psicólogo:</p>
+            <label class="quiz-opt"><input type="radio" name="p9q2" value="1"><label>É central, mas pode ser quebrado em situações de risco de vida ou abuso</label></label>
+            <label class="quiz-opt"><input type="radio" name="p9q2" value="0"><label>É absoluto e nunca pode ser quebrado</label></label>
+          </div>
+          <div class="quiz-q">
+            <p>3) O TCC (Trabalho de Conclusão de Curso) serve para:</p>
+            <label class="quiz-opt"><input type="radio" name="p9q3" value="1"><label>Integrar teoria e prática, podendo abrir portas para pós-graduação e carreira</label></label>
+            <label class="quiz-opt"><input type="radio" name="p9q3" value="0"><label>Apenas cumprir exigência burocrática da faculdade</label></label>
+          </div>
+          <button class="btn-quiz" onclick="resultado9()"><i class="fas fa-check-circle"></i> Ver Resultado</button>
+          <div class="quiz-result" id="res9" style="display:none"></div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+
+    <!-- Footer de navegação -->
+    <div class="nav-footer">
+      <button class="nav-arrow" onclick="prevSection()"><i class="fas fa-arrow-left"></i> Anterior</button>
+      <div class="nav-center">
+        <span class="nav-cname" id="navCname">História</span>
+        <div class="nav-pips" id="navPips"></div>
+      </div>
+      <button class="nav-arrow nxt" onclick="nextSection()">Próximo <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+  </div><!-- /content-wrapper -->
+</div><!-- /main-container -->
+
+<script src="app.js"></script>
+</body>
+</html>
